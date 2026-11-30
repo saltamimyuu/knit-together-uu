@@ -1,8 +1,8 @@
 Hoi {{{FIRST_NAME|daar}}},
 
-Het is bijna zover! Vrijdag 4 december breien en haken we samen in De Vagant, en ik heb er echt zin in.
+Het is bijna zover! Misschien heb je al gehoord dat er vrijdag 4 december een staking is in het streekvervoer. Ook kan er natuurlijk altijd gewoon iets tussenkomen.
 
-Misschien heb je al gehoord dat er die dag een staking is in het streekvervoer. En soms komt er ook gewoon iets tussen, dat kan natuurlijk altijd. Daarom een korte check: lukt het jou nog om te komen? Eén klik is genoeg:
+Daarom een korte check: lukt het jou nog om te komen? Eén klik is genoeg:
 
 Ik kom:
 https://uu.knittogether.nl/aanwezig?antwoord=komt&e={{{EMAIL}}}
