@@ -1,0 +1,23 @@
+Hoi {{{FIRST_NAME|daar}}},
+
+Vrijdag 4 december is het zover: Stitch & Chat in De Vagant! Alleen hebben we net gehoord dat er die dag een staking in het streekvervoer is aangekondigd. Het kan dus zijn dat bussen niet rijden.
+
+Daarom een korte vraag: lukt het jou om te komen? Eén klik is genoeg:
+
+Ik kom:
+https://uu.knittogether.nl/aanwezig?antwoord=komt&e={{{EMAIL}}}
+
+Weet ik nog niet:
+https://uu.knittogether.nl/aanwezig?antwoord=misschien&e={{{EMAIL}}}
+
+Lukt me niet:
+https://uu.knittogether.nl/aanwezig?antwoord=niet&e={{{EMAIL}}}
+
+Kun je niet, dan is dat helemaal oké. We willen alleen weten of we vrijdag gewoon doorgaan of beter een andere datum kiezen. Laat het ons weten vóór woensdagavond 2 december, dan hoor je donderdag wat we doen.
+
+Liever even mailen? Beantwoord dan gewoon dit bericht.
+
+Groetjes,
+Knit Together
+
+Geen mails meer over deze meetup: {{{RESEND_UNSUBSCRIBE_URL}}}

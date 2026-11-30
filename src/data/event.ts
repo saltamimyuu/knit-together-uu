@@ -8,4 +8,7 @@ export const event = {
   kosten: 'gratis',
   mee: 'je eigen brei- of haakproject',
   email: 'knittogether.uu@outlook.com',
+  // Navraag over de streekvervoerstaking (pagina /aanwezig)
+  antwoordVoor: 'woensdagavond 2 december',
+  beslisdag: 'donderdag 3 december',
 };

@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+import AanwezigForm from '../components/AanwezigForm.astro';
+import { event } from '../data/event';
+---
+
+<!-- Pagina achter de knoppen in de mail over de streekvervoerstaking. -->
+<Layout
+  title="Kom je vrijdag? · Knit Together"
+  description="Laat even weten of je naar Knit Together komt."
+  noindex
+>
+  <Card title="Kom je vrijdag?">
+    <p>
+      Op {event.datum} is er een staking in het streekvervoer aangekondigd. Daarom vragen we even of het
+      jou lukt om naar De Vagant te komen. Kun je niet, dan is dat helemaal oké. We willen alleen weten of we
+      doorgaan of beter een andere datum kiezen.
+    </p>
+    <p class="deadline">Laat het ons weten vóór {event.antwoordVoor}.</p>
+    <AanwezigForm />
+  </Card>
+
+  <p class="terug"><a href="/">Naar de meetuppagina</a></p>
+</Layout>
+
+<style>
+  .deadline { margin-top: 10px; font-weight: 700; }
+  .terug { text-align: center; margin-top: 20px; }
+  .terug a { color: var(--brown); }
+</style>

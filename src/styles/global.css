@@ -52,4 +52,32 @@ h2 { font-size: 24px; font-weight: 700; margin-bottom: 14px; }
 
 .hidden { display: none; }
 
+/* Formulieren (aanmelden en aanwezigheid) */
+form label { display: block; font-weight: 700; margin: 18px 0 6px; }
+form label small { font-weight: 400; color: var(--brown-soft); }
+form input[type=text], form input[type=email], form textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--cream);
+  border: 1.5px solid rgba(145,118,110,.5);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+form textarea { min-height: 90px; resize: vertical; }
+form input:focus, form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; }
+.chips legend { font-weight: 700; margin: 18px 0 6px; padding: 0; }
+.chips legend small { font-weight: 400; color: var(--brown-soft); }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+form .chips label {
+  margin: 0; font-weight: 400; cursor: pointer;
+  border: 1.5px solid var(--accent); border-radius: 999px; padding: 8px 18px;
+}
+.chips input:checked + label { background: var(--accent); color: var(--white); }
+.chips input:focus-visible + label { outline: 2px solid var(--brown); outline-offset: 2px; }
+.done { text-align: center; padding: 12px 0; }
+.done .script { margin-bottom: 8px; }
+.error { color: #A2463A; margin-top: 12px; text-align: center; }
+
 footer { text-align: center; font-size: 14px; color: var(--brown-soft); margin-top: 28px; }

@@ -1,0 +1,95 @@
+---
+import { event } from '../data/event';
+
+// De sleutel komt uit de knoplink in de mail (?antwoord=komt), het label belandt in Netlify.
+const antwoorden = [
+  { key: 'komt', label: 'ik kom' },
+  { key: 'misschien', label: 'weet ik nog niet' },
+  { key: 'niet', label: 'lukt me niet' },
+];
+const vervoer = ['ja', 'nee', 'deels'];
+---
+
+<form id="aanwezig" name="aanwezigheid" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="aanwezigheid">
+  <p class="hidden"><label>Niet invullen <input name="bot-field"></label></p>
+
+  <fieldset class="chips">
+    <legend>Jouw antwoord</legend>
+    {antwoorden.map(({ key, label }, i) => (
+      <>
+        <input type="radio" id={`a-${key}`} name="antwoord" value={label} data-key={key} required={i === 0}>
+        <label for={`a-${key}`}>{label}</label>
+      </>
+    ))}
+  </fieldset>
+
+  <fieldset class="chips">
+    <legend>Ben je afhankelijk van bus of tram? <small>(optioneel)</small></legend>
+    {vervoer.map((keuze) => (
+      <>
+        <input type="radio" id={`v-${keuze}`} name="ov" value={keuze}>
+        <label for={`v-${keuze}`}>{keuze}</label>
+      </>
+    ))}
+  </fieldset>
+
+  <label for="a-email">Je e-mailadres</label>
+  <input type="email" id="a-email" name="email" autocomplete="email" required>
+
+  <label for="a-opmerking">Nog iets? <small>(optioneel, bijv. welke datum anders goed zou zijn)</small></label>
+  <textarea id="a-opmerking" name="opmerking"></textarea>
+
+  <button class="btn" type="submit">Verstuur</button>
+  <p class="error hidden" id="a-error">Er ging iets mis. Probeer het nog eens of beantwoord gewoon de mail.</p>
+</form>
+
+<div class="done hidden" id="a-done">
+  <p class="script">dank je!</p>
+  <p id="a-done-tekst"></p>
+  <p class="later">{event.beslisdag} laten we iedereen weten of het doorgaat.</p>
+</div>
+
+<script>
+  const form = document.getElementById('aanwezig') as HTMLFormElement;
+  const params = new URLSearchParams(location.search);
+
+  // Vul het antwoord en adres uit de mail alvast in. Niet automatisch versturen:
+  // mailscanners (zoals Outlook Safe Links) openen links ook, en dat zou een nep-antwoord geven.
+  const gekozen = form.querySelector<HTMLInputElement>(`input[data-key="${params.get('antwoord')}"]`);
+  if (gekozen) gekozen.checked = true;
+  // In een querystring wordt een + een spatie; in een e-mailadres hoort er geen spatie.
+  const email = params.get('e')?.replace(/ /g, '+');
+  if (email) (form.elements.namedItem('email') as HTMLInputElement).value = email;
+  // Haal het adres uit de adresbalk, zodat het niet in de geschiedenis blijft staan.
+  if (params.has('e')) history.replaceState(null, '', location.pathname);
+
+  const bedankjes: Record<string, string> = {
+    komt: 'Fijn dat je komt, tot vrijdag!',
+    misschien: 'Helemaal goed. Laat het ons gerust weten als je het zeker weet.',
+    niet: 'Jammer, maar helemaal oké. Als we verplaatsen, hoor je de nieuwe datum.',
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    document.getElementById('a-error')!.classList.add('hidden');
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString()
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      const key = form.querySelector<HTMLInputElement>('input[name="antwoord"]:checked')!.dataset.key!;
+      document.getElementById('a-done-tekst')!.textContent = bedankjes[key];
+      form.classList.add('hidden');
+      document.getElementById('a-done')!.classList.remove('hidden');
+    } catch {
+      document.getElementById('a-error')!.classList.remove('hidden');
+    }
+  });
+</script>
+
+<style>
+  .later { font-size: 15px; color: var(--brown-soft); margin-top: 12px; }
+</style>

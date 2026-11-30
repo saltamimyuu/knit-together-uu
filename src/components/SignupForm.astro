@@ -60,31 +60,6 @@ const keuzes = ['breien', 'haken', 'allebei', 'weet ik nog niet'];
 </script>
 
 <style>
-  label { display: block; font-weight: 700; margin: 18px 0 6px; }
-  label small { font-weight: 400; color: var(--brown-soft); }
-  input[type=text], input[type=email], textarea {
-    width: 100%;
-    font: inherit;
-    color: inherit;
-    background: var(--cream);
-    border: 1.5px solid rgba(145,118,110,.5);
-    border-radius: 12px;
-    padding: 12px 14px;
-  }
-  textarea { min-height: 90px; resize: vertical; }
-  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; }
-  .chips legend { font-weight: 700; margin: 18px 0 6px; padding: 0; }
-  .chips input { position: absolute; opacity: 0; pointer-events: none; }
-  .chips label {
-    margin: 0; font-weight: 400; cursor: pointer;
-    border: 1.5px solid var(--accent); border-radius: 999px; padding: 8px 18px;
-  }
-  .chips input:checked + label { background: var(--accent); color: var(--white); }
-  .chips input:focus-visible + label { outline: 2px solid var(--brown); outline-offset: 2px; }
   .privacy { font-size: 14px; color: var(--brown-soft); margin-top: 12px; text-align: center; }
-  .done { text-align: center; padding: 12px 0; }
-  .done .script { margin-bottom: 8px; }
   .done .mail-note { font-size: 15px; color: var(--brown-soft); margin-top: 12px; overflow-wrap: anywhere; }
-  .error { color: #A2463A; margin-top: 12px; text-align: center; }
 </style>
