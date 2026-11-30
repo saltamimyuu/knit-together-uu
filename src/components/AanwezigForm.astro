@@ -36,7 +36,7 @@ const antwoorden = [
 <div class="done hidden" id="a-done">
   <p class="script">dank je!</p>
   <p id="a-done-tekst"></p>
-  <p class="later">{event.beslisdag} laten we iedereen weten of het doorgaat.</p>
+  <p class="later">{event.beslisdag} hoor je of het vrijdag doorgaat.</p>
 </div>
 
 <script>
@@ -55,8 +55,8 @@ const antwoorden = [
 
   const bedankjes: Record<string, string> = {
     komt: 'Fijn dat je komt, tot vrijdag!',
-    misschien: 'Helemaal goed. Laat het ons gerust weten als je het zeker weet.',
-    niet: 'Jammer, maar helemaal oké. Als we verplaatsen, hoor je de nieuwe datum.',
+    misschien: 'Helemaal goed. Laat het gerust nog even weten als je het zeker weet.',
+    niet: 'Jammer, maar helemaal oké. Komt er een nieuwe datum, dan hoor je het.',
   };
 
   form.addEventListener('submit', async (e) => {
