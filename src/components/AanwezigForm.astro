@@ -7,7 +7,6 @@ const antwoorden = [
   { key: 'misschien', label: 'weet ik nog niet' },
   { key: 'niet', label: 'lukt me niet' },
 ];
-const vervoer = ['ja', 'nee', 'deels'];
 ---
 
 <form id="aanwezig" name="aanwezigheid" method="POST" data-netlify="true" netlify-honeypot="bot-field">
@@ -20,16 +19,6 @@ const vervoer = ['ja', 'nee', 'deels'];
       <>
         <input type="radio" id={`a-${key}`} name="antwoord" value={label} data-key={key} required={i === 0}>
         <label for={`a-${key}`}>{label}</label>
-      </>
-    ))}
-  </fieldset>
-
-  <fieldset class="chips">
-    <legend>Ben je afhankelijk van bus of tram? <small>(optioneel)</small></legend>
-    {vervoer.map((keuze) => (
-      <>
-        <input type="radio" id={`v-${keuze}`} name="ov" value={keuze}>
-        <label for={`v-${keuze}`}>{keuze}</label>
       </>
     ))}
   </fieldset>

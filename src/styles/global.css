@@ -66,8 +66,9 @@ form input[type=text], form input[type=email], form textarea {
 }
 form textarea { min-height: 90px; resize: vertical; }
 form input:focus, form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; }
-.chips legend { font-weight: 700; margin: 18px 0 6px; padding: 0; }
+/* Een legend negeert een bovenmarge binnen zijn fieldset, dus de ruimte staat op de fieldset zelf. */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 18px 0 0; }
+.chips legend { font-weight: 700; margin: 0 0 6px; padding: 0; }
 .chips legend small { font-weight: 400; color: var(--brown-soft); }
 .chips input { position: absolute; opacity: 0; pointer-events: none; }
 form .chips label {
